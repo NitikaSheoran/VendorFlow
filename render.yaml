@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: vendorflow-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter            # persistent disks are not available on the free plan
+    healthCheckPath: /health
+    disk:
+      name: vendorflow-data  # holds the SQLite database and uploaded documents
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - { key: DATA_DIR, value: /data }
+      - { key: CLERK_ISSUER, sync: false }     # https://<your-app>.clerk.accounts.dev
+      - { key: ADMIN_USER_IDS, sync: false }   # reviewer Clerk user ids
+      - { key: CORS_ORIGINS, sync: false }     # your Vercel URL, e.g. https://vendorflow.vercel.app
+      - { key: SMTP_HOST, sync: false }
+      - { key: SMTP_PORT, value: "587" }
+      - { key: SMTP_USER, sync: false }
+      - { key: SMTP_PASS, sync: false }
+      - { key: SMTP_FROM, sync: false }
