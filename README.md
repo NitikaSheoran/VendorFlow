@@ -23,8 +23,7 @@ The application compares submitted data with uploaded documents. It does not cal
 - Backend: FastAPI, SQLAlchemy, Uvicorn
 - Database: SQLite
 - Documents: PyMuPDF, Pillow and Tesseract OCR
-- Deployment configuration: Docker, Render Blueprint and Vercel
-**The backend could not be deployed on Render because Render Blueprint deployment is not free.**
+- Deployment configuration: Docker, Render 
 
 ## Project Structure
 
@@ -70,14 +69,6 @@ Open `http://localhost:5173`. Vite proxies `/api` to `http://localhost:8000` dur
 - **Rejected:** the incorporation certificate and GST certificate reliably and consistently identify a different company.
 
 OCR extraction failures are treated as unreadable documents, not as proof that a document is invalid.
-
-## Deployment
-
-The frontend is configured for deployment on Vercel. 
-
-The backend is Docker-ready and includes a `render.yaml` Blueprint. **The backend could not be deployed on Render because Render Blueprint deployment is not free.** The Blueprint uses the Starter plan and a persistent disk for SQLite data and uploaded files.
-
-Without a persistent disk, SQLite and uploaded documents may be lost when the service restarts or redeploys. For production scaling, use managed PostgreSQL and external object storage; these integrations are not currently implemented.
 
 ## Main API Routes
 
